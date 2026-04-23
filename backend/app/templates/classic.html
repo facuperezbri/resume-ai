@@ -1,0 +1,141 @@
+{% from "_base.html" import render_experience, render_education, render_certifications, render_languages, render_additional %}
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    @page {
+        size: A4;
+        margin: 2cm 2.2cm;
+        orphans: 3;
+        widows: 3;
+    }
+    :root {
+        --accent: {{ accent_color }};
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 10.5pt;
+        line-height: 1.5;
+        color: #1a1a1a;
+        orphans: 3;
+        widows: 3;
+    }
+
+    /* Contact */
+    .contact-info { text-align: center; margin-bottom: 20px; }
+    .contact-info h1 {
+        font-size: 22pt;
+        color: var(--accent);
+        margin-bottom: 6px;
+        letter-spacing: 0.5px;
+    }
+    .contact-details {
+        font-size: 9pt;
+        color: #555;
+    }
+    .contact-details span::after { content: "  |  "; }
+    .contact-details span:last-child::after { content: ""; }
+
+    /* Sections */
+    .section { margin-bottom: 16px; }
+    .section h2 {
+        font-size: 12pt;
+        color: var(--accent);
+        border-bottom: 1.5px solid var(--accent);
+        padding-bottom: 3px;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .summary p {
+        font-style: italic;
+        color: #333;
+    }
+
+    /* Entries */
+    .entry { margin-bottom: 12px; page-break-inside: avoid; }
+    .entry-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 4px;
+    }
+    .entry-title strong { font-size: 10.5pt; }
+    .company { display: block; color: #555; font-size: 9.5pt; }
+    .entry-dates { font-size: 9pt; color: #666; white-space: nowrap; }
+
+    ul { margin: 4px 0 0 20px; }
+    li { margin-bottom: 3px; font-size: 10pt; }
+
+    /* Skills */
+    .skills-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+    }
+    .skill {
+        font-size: 9.5pt;
+        color: #333;
+    }
+    .skill::before { content: "• "; color: var(--accent); }
+
+    /* Certifications */
+    .cert-entry { margin-bottom: 4px; font-size: 10pt; }
+    .cert-issuer { color: #555; }
+    .cert-date { color: #777; font-size: 9pt; }
+
+    /* Languages */
+    .languages-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 16px;
+    }
+    .language { font-size: 10pt; }
+
+    /* Additional */
+    .additional p { font-size: 10pt; color: #333; }
+
+    .gpa { font-size: 9.5pt; color: #555; margin-top: 2px; }
+</style>
+</head>
+<body>
+    <div class="contact-info">
+        <h1>{{ cv.contact.full_name }}</h1>
+        <div class="contact-details">
+            {% if cv.contact.email %}<span>{{ cv.contact.email }}</span>{% endif %}
+            {% if cv.contact.phone %}<span>{{ cv.contact.phone }}</span>{% endif %}
+            {% if cv.contact.location %}<span>{{ cv.contact.location }}</span>{% endif %}
+            {% if cv.contact.linkedin %}<span>{{ cv.contact.linkedin }}</span>{% endif %}
+            {% if cv.contact.website %}<span>{{ cv.contact.website }}</span>{% endif %}
+            {% if cv.contact.github %}<span>{{ cv.contact.github }}</span>{% endif %}
+        </div>
+    </div>
+
+    {% if cv.summary %}
+    <section class="section summary">
+        <h2>{{ headers.summary }}</h2>
+        <p>{{ cv.summary }}</p>
+    </section>
+    {% endif %}
+
+    {{ render_experience(cv.experience, headers.experience) }}
+    {{ render_education(cv.education, headers.education) }}
+
+    {% if cv.skills %}
+    <section class="section skills">
+        <h2>{{ headers.skills }}</h2>
+        <div class="skills-list">
+            {% for skill in cv.skills %}
+            <span class="skill">{{ skill }}</span>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {{ render_certifications(cv.certifications, headers.certifications) }}
+    {{ render_languages(cv.languages, headers.languages) }}
+    {{ render_additional(cv.additional, headers.additional) }}
+</body>
+</html>

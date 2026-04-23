@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+    @page {
+        size: A4;
+        margin: 2cm 2.2cm;
+        orphans: 3;
+        widows: 3;
+    }
+    :root {
+        --accent: {{ accent_color }};
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: "Helvetica Neue", Arial, sans-serif;
+        font-size: 11pt;
+        line-height: 1.6;
+        color: #222;
+    }
+
+    .header {
+        border-left: 4px solid var(--accent);
+        padding-left: 16px;
+        margin-bottom: 32px;
+    }
+    .header h1 {
+        font-size: 22pt;
+        font-weight: 700;
+        color: #111;
+        margin-bottom: 6px;
+    }
+    .contact-details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 14px;
+        font-size: 9.5pt;
+        color: #555;
+    }
+
+    .greeting {
+        margin-bottom: 14px;
+        font-size: 11pt;
+        color: #222;
+    }
+
+    .body p {
+        margin-bottom: 12px;
+        text-align: justify;
+    }
+
+    .closing {
+        margin-top: 24px;
+    }
+    .closing .signoff {
+        margin-bottom: 4px;
+    }
+    .closing .name {
+        font-weight: 600;
+        color: #111;
+    }
+</style>
+</head>
+<body>
+    <div class="header">
+        <h1>{{ contact.full_name }}</h1>
+        <div class="contact-details">
+            {% if contact.email %}<span>{{ contact.email }}</span>{% endif %}
+            {% if contact.phone %}<span>{{ contact.phone }}</span>{% endif %}
+            {% if contact.location %}<span>{{ contact.location }}</span>{% endif %}
+            {% if contact.linkedin %}<span>{{ contact.linkedin }}</span>{% endif %}
+            {% if contact.website %}<span>{{ contact.website }}</span>{% endif %}
+            {% if contact.github %}<span>{{ contact.github }}</span>{% endif %}
+        </div>
+    </div>
+
+    <p class="greeting">{{ greeting }}</p>
+
+    <div class="body">
+        {% for paragraph in paragraphs %}
+        <p>{{ paragraph }}</p>
+        {% endfor %}
+    </div>
+
+    <div class="closing">
+        <div class="signoff">{{ closing }}</div>
+        <div class="name">{{ contact.full_name }}</div>
+    </div>
+</body>
+</html>

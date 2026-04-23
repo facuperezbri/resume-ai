@@ -1,0 +1,129 @@
+{% macro render_contact(contact) %}
+<div class="contact-info">
+    <h1>{{ contact.full_name }}</h1>
+    <div class="contact-details">
+        {% if contact.email %}<span>{{ contact.email }}</span>{% endif %}
+        {% if contact.phone %}<span>{{ contact.phone }}</span>{% endif %}
+        {% if contact.location %}<span>{{ contact.location }}</span>{% endif %}
+        {% if contact.linkedin %}<span>{{ contact.linkedin }}</span>{% endif %}
+        {% if contact.website %}<span>{{ contact.website }}</span>{% endif %}
+        {% if contact.github %}<span>{{ contact.github }}</span>{% endif %}
+    </div>
+</div>
+{% endmacro %}
+
+{% macro render_summary(summary, header="Professional Summary") %}
+{% if summary %}
+<section class="section summary">
+    <h2>{{ header }}</h2>
+    <p>{{ summary }}</p>
+</section>
+{% endif %}
+{% endmacro %}
+
+{% macro render_experience(experience, header="Experience") %}
+{% if experience %}
+<section class="section experience">
+    <h2>{{ header }}</h2>
+    {% for entry in experience %}
+    <div class="entry">
+        <div class="entry-header">
+            <div class="entry-title">
+                <strong>{{ entry.job_title }}</strong>
+                <span class="company">{{ entry.company }}{% if entry.location %}, {{ entry.location }}{% endif %}</span>
+            </div>
+            <div class="entry-dates">{{ entry.start_date }} – {{ entry.end_date or "Present" }}</div>
+        </div>
+        {% if entry.bullets %}
+        <ul>
+            {% for bullet in entry.bullets %}
+            <li>{{ bullet }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+    {% endfor %}
+</section>
+{% endif %}
+{% endmacro %}
+
+{% macro render_education(education, header="Education") %}
+{% if education %}
+<section class="section education">
+    <h2>{{ header }}</h2>
+    {% for entry in education %}
+    <div class="entry">
+        <div class="entry-header">
+            <div class="entry-title">
+                <strong>{{ entry.degree }}</strong>
+                <span class="company">{{ entry.institution }}{% if entry.location %}, {{ entry.location }}{% endif %}</span>
+            </div>
+            {% if entry.start_date or entry.end_date %}
+            <div class="entry-dates">{{ entry.start_date or "" }}{% if entry.start_date and entry.end_date %} – {% endif %}{{ entry.end_date or "" }}</div>
+            {% endif %}
+        </div>
+        {% if entry.gpa %}
+        <p class="gpa">GPA: {{ entry.gpa }}</p>
+        {% endif %}
+        {% if entry.details %}
+        <ul>
+            {% for detail in entry.details %}
+            <li>{{ detail }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+    {% endfor %}
+</section>
+{% endif %}
+{% endmacro %}
+
+{% macro render_skills(skills, header="Skills") %}
+{% if skills %}
+<section class="section skills">
+    <h2>{{ header }}</h2>
+    <div class="skills-list">
+        {% for skill in skills %}
+        <span class="skill">{{ skill }}</span>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endmacro %}
+
+{% macro render_certifications(certifications, header="Certifications") %}
+{% if certifications %}
+<section class="section certifications">
+    <h2>{{ header }}</h2>
+    {% for cert in certifications %}
+    <div class="cert-entry">
+        <strong>{{ cert.name }}</strong>
+        {% if cert.issuer %}<span class="cert-issuer"> — {{ cert.issuer }}</span>{% endif %}
+        {% if cert.date %}<span class="cert-date"> ({{ cert.date }})</span>{% endif %}
+    </div>
+    {% endfor %}
+</section>
+{% endif %}
+{% endmacro %}
+
+{% macro render_languages(languages, header="Languages") %}
+{% if languages %}
+<section class="section languages">
+    <h2>{{ header }}</h2>
+    <div class="languages-list">
+        {% for lang in languages %}
+        <span class="language">{{ lang }}</span>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endmacro %}
+
+{% macro render_additional(additional, header="Additional Information") %}
+{% if additional %}
+<section class="section additional">
+    <h2>{{ header }}</h2>
+    <p>{{ additional }}</p>
+</section>
+{% endif %}
+{% endmacro %}
